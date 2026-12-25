@@ -292,5 +292,20 @@ function frame(now){
  renderer.render(scene,cam);requestAnimationFrame(frame);
 }
 show();requestAnimationFrame(frame);
-document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block'});
+/* ---------- about: the form fades in where the bio was ---------- */
+if(new URLSearchParams(location.search).has('tune'))document.body.classList.add('tune');
+const bio=document.getElementById('bio'),fp=document.getElementById('formPane'),cf=document.getElementById('cform'),sent=document.getElementById('sent');
+function pane(form){bio.closest('.about').classList.toggle('formopen',form);bio.classList.toggle('on',!form);fp.classList.toggle('on',form);bio.setAttribute('aria-hidden',form);fp.setAttribute('aria-hidden',!form);if(form)setTimeout(()=>document.getElementById('cname').focus({preventScroll:true}),600)}
+document.getElementById('openForm').addEventListener('click',e=>{e.preventDefault();pane(true)});
+document.getElementById('closeForm').addEventListener('click',e=>{e.preventDefault();pane(false)});
+addEventListener('hashchange',()=>{if(location.hash!=='#about')setTimeout(()=>pane(false),1200)});
+cf.addEventListener('submit',async e=>{
+ e.preventDefault();const btn=cf.querySelector('button');btn.disabled=true;sent.style.display='block';sent.textContent='Sending…';
+ try{
+  const r=await fetch(cf.action,{method:'POST',body:new FormData(cf),headers:{Accept:'application/json'}});
+  const j=await r.json();if(!r.ok||!j.ok)throw 0;
+  sent.textContent='Thanks. Your message is on its way, and Justin will get back to you soon.';cf.reset();
+ }catch(err){sent.innerHTML='That didn’t send. Please email <a href="mailto:justin@makebelievemachines.com">justin@makebelievemachines.com</a> instead.'}
+ btn.disabled=false;
+});
 }
