@@ -2,7 +2,9 @@
 
 The website for Make-Believe Machines, the neo-classical and soundtrack project of composer Justin Norman. It's a static site: plain HTML, CSS and JavaScript with no build step. The one library it uses, Three.js r128, loads from cdnjs.
 
-A close-up river of particles fills the screen and moves gently with the music. Each section (Records, Scores, About) draws part of the river up into an organic form: a tree, a cloud or a stand of reeds.
+A close-up river of particles fills the screen and moves gently with the music. Each link in the lower-right menu fades the whole page into its own scene: a new background colour, new particle colours, and part of the river drawn up into an organic form. Records is blue-purple with a cloudscape, Scores is steel blue with a tree, and About is dusk mauve with reeds.
+
+Scene background gradients are in `css/site.css` (`.bg[data-scene=…]`). Particle colours and forms per scene are `SCENE_COLORS` and `SHAPE_FOR` in `js/site.js`. Album covers live in `images/`.
 
 ## Files
 
@@ -10,6 +12,7 @@ A close-up river of particles fills the screen and moves gently with the music. 
 | --- | --- |
 | `index.html` | Page structure and all of the copy |
 | `css/site.css` | Layout, fonts (Comfortaa and Fanwood Text from Google Fonts) and colours |
+| `images/` | Album covers (800 × 800 JPEG) |
 | `js/site.js` | Score and record lists, the particle shapes, the shaders, audio analysis and the per-track presets |
 
 ## Run it locally

@@ -7,10 +7,8 @@ const SCORES=[
  {t:"Whistle Boys",k:"Silent comedy short · director and composer",d:"Best in Show, ISA Short Film Showcase. Best Editing at the Portland Comedy Film Festival, 2019. A silent film, so the score carries every beat.",l:[["Watch","https://st.media/video/whistle-boys-comedy-short-film/"],["Soundtrack","https://makebelievemachines.bandcamp.com/album/whistle"]]},
  {t:"Evil Grin Gift Box",k:"Soundtrack series · four volumes",d:"Collected cues from ads, shorts and games.",l:[["Volume One","https://makebelievemachines.bandcamp.com/album/evil-grin-gift-box-volume-one"]]}
 ];
-const RECS=[["A Lonely Gust Toward the Heavens","a-lonely-gust-toward-the-heavens"],["Restringing the Deathless Refrain","restringing-the-deathless-refrain"],["All Good Things Won Through Pain","all-good-things-won-through-pain"],["Robots Recovered","robots-recovered"],["King of Hollows","king-of-hollows"],["Moral Calculus","moral-calculus"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById('scoreList').innerHTML=SCORES.map(s=>`<div class="item"><div class="kind">${esc(s.k)}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="go">${s.l.map(([a,h])=>`<a href="${esc(h)}">${esc(a)}</a>`).join('')}</div></div>`).join('');
-document.getElementById('recList').innerHTML=RECS.map(([t,s])=>`<a class="rec" href="https://makebelievemachines.bandcamp.com/album/${s}"><b>${esc(t)}</b><span>Listen on Bandcamp</span></a>`).join('');
 
 /* ---------- point clouds ---------- */
 const mobile=matchMedia('(max-width:760px)').matches;
@@ -231,19 +229,22 @@ document.getElementById('audioFile').addEventListener('change',async e=>{
 });
 
 /* ---------- panels and routing ---------- */
-const SHAPE_FOR={'':null,records:'tree',scores:'cloud',about:'reeds'};
+const SHAPE_FOR={'':null,records:'cloud',scores:'tree',about:'reeds'};
+/* Each section's particle colours; the page background colours live in css/site.css */
+const SCENE_COLORS={'':[0xd6f0c8,0x8cc4a8],records:[0xe2dcff,0x98a2ee],scores:[0xd4ecf6,0x86b4cf],about:[0xf4e0e8,0xc69cb2]};
+const colA=new THREE.Color(),colB=new THREE.Color();
 let locked=null,route='';
 const navLinks=[...document.querySelectorAll('nav a')];
 function show(){
  route=location.hash.slice(1);if(!(route in SHAPE_FOR))route='';
- document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('open',p.id==='p-'+route));
- document.body.classList.toggle('panel-open',!!route);
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+route));
+ document.body.dataset.view=route||'home';
+ colA.setHex(SCENE_COLORS[route][0]);colB.setHex(SCENE_COLORS[route][1]);
  navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+route));
  if(!locked)requestShape(SHAPE_FOR[route]);
 }
 addEventListener('hashchange',show);
 const close=()=>{if(location.hash)location.hash='';else show()};
-document.querySelectorAll('.panel .x').forEach(b=>b.addEventListener('click',close));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&route)close()});
 document.querySelector('.title').addEventListener('click',e=>{e.preventDefault();close()});
 
@@ -315,7 +316,8 @@ function frame(now){
  U.uDissolve.value=Math.max(trans,live.gather);
  if(!reduce)grp.rotation.y+=dt*(.08+swell*.06);
  sx=ease(sx,mx,1.2,1.2);sy=ease(sy,my,1.2,1.2);grp.rotation.x=.15+sy*.2;grp.rotation.z=sx*-.08;
- const tx=wide?U.uSpan.value.x*(route?.42:.18):0,ty=U.uSpan.value.y*(wide?.06:.18);
+ U.uA.value.lerp(colA,1-Math.exp(-dt/1.2));U.uB.value.lerp(colB,1-Math.exp(-dt/1.2));
+ const tx=wide?U.uSpan.value.x*(route==='records'?0:route?.42:.18):0,ty=U.uSpan.value.y*(route==='records'?.12:wide?.06:.18);
  grp.position.x=ease(grp.position.x,tx,.8,.8);grp.position.y=ease(grp.position.y,ty,.8,.8);
  renderer.render(scene,cam);requestAnimationFrame(frame);
 }
