@@ -208,7 +208,7 @@ document.getElementById('audioFile').addEventListener('change',async e=>{
 /* ---------- panels and routing ---------- */
 const SHAPE_FOR={'':null,records:'cloud',scores:'tree',about:'reeds'};
 /* Each section's particle colours; the page background colours live in css/site.css */
-const SCENE_COLORS={'':[0xd6f0c8,0x8cc4a8],records:[0xe2dcff,0x98a2ee],scores:[0xd4ecf6,0x86b4cf],about:[0xf4e0e8,0xc69cb2]};
+const SCENE_COLORS={'':[0xd6f0c8,0x8cc4a8],records:[0xdcd9ee,0x9698c4],scores:[0xd4ecf6,0x86b4cf],about:[0xf4e0e8,0xc69cb2]};
 const colA=new THREE.Color(),colB=new THREE.Color();
 let locked=null,route='';
 const navLinks=[...document.querySelectorAll('nav a')];
