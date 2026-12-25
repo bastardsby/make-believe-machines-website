@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make-Believe Machines</title>
+<meta name="claude:search" content="A minimal, atmospheric composer website prototype for Make-Believe Machines. A close-up river of glowing green particles flows across the whole screen, partly in shadow, over a deep teal-to-sage gradient, and rises into organic forms such as a tree, a cloud and reeds, reacting to the music. The title sits top left, a sound toggle top right, a short description lower left and the records, scores and about links lower right, each opening a panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600&family=Fanwood+Text:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="shade"></div>
+
+<a class="title" href="#">Make-Believe Machines</a>
+<button id="snd" class="off" type="button" aria-label="Turn sound on" aria-pressed="false"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="tip" id="sndTip">Sound off</span></button>
+
+<div class="foot">
+<p class="desc">A neo-classical project by composer Justin Norman featuring a rotating cast of collaborators from the midwestern United States. Listen to <button type="button" id="listen">“Luminous Dark”</button> from the forthcoming 2027 album.</p>
+
+<nav aria-label="Main">
+ <a href="#records">Records</a><i>/</i><a href="#scores">Scores</a><i>/</i><a href="#about">About</a>
+</nav>
+</div>
+
+<section class="panel" id="p-records" aria-label="Records">
+ <button class="x" type="button" aria-label="Close">×</button>
+ <h2>Records</h2>
+ <p>Instrumental albums of piano, strings, clarinet and harp, recorded with Anna Kucera, Elaina Steenson, Patrick Riley and Scott Yoshimura.</p>
+ <div class="recs" id="recList"></div>
+</section>
+
+<section class="panel" id="p-scores" aria-label="Scores">
+ <button class="x" type="button" aria-label="Close">×</button>
+ <h2>Scores</h2>
+ <p>A documentary feature, a comedy pilot that premiered in Hollywood, and a run of award-winning shorts. Justin scores scene by scene, trading drafts with the director until each cue does its job.</p>
+ <div class="reel"><div><h3>Showreel</h3><span class="small">A 90-second reel of scenes with their music goes here.</span></div></div>
+ <div id="scoreList"></div>
+ <p class="small">Credits gathered from st.media and Bandcamp for this prototype. Check every line before launch.</p>
+</section>
+
+<section class="panel" id="p-about" aria-label="About">
+ <button class="x" type="button" aria-label="Close">×</button>
+ <h2>About</h2>
+ <p>Make-Believe Machines is the name Justin Norman has written under since 2008. It began as a duo with Rob Ogden, moving from rock toward neoclassical writing, and became Justin's home for instrumental and soundtrack work, mixing live players with digital instruments.</p>
+ <p>Justin also directs and edits short films, several of them award winners, so he writes with the cut in mind: where a cue should enter, when to stay out of the dialogue, and how long a held note can carry a shot.</p>
+ <p class="small">Draft bio from public pages. Rewrite in your own voice.</p>
+ <h2 style="margin-top:34px">Contact</h2>
+ <p>Film, game, documentary or ad. Send a rough cut, a trailer or a paragraph about it.</p>
+ <form id="cform">
+  <div class="row2">
+   <label>Name<input id="cname" name="name" autocomplete="name" required></label>
+   <label>Email<input id="cemail" name="email" type="email" autocomplete="email" required></label>
+  </div>
+  <label>Kind of project<select id="ckind" name="kind"><option>Short film</option><option>Feature film</option><option>Game</option><option>Documentary</option><option>Ad or brand film</option><option>Something else</option></select></label>
+  <label>About it<textarea id="cmsg" name="message" placeholder="Length, mood, deadline, links to a cut or trailer"></textarea></label>
+  <div><button class="pill" type="submit">Send</button></div>
+  <p id="sent">This prototype doesn't send anything yet. On the live site this goes to Justin's inbox.</p>
+ </form>
+ <div class="go">
+  <a href="https://makebelievemachines.bandcamp.com">Bandcamp</a><a href="https://open.spotify.com/artist/5PIY7ZAZeqovoaS9UxKucT">Spotify</a><a href="https://music.apple.com/au/artist/make-believe-machines/306839633">Apple Music</a><a href="https://www.instagram.com/justinnorman/">Instagram</a>
+ </div>
+ <h2 style="margin-top:34px">Play with the visual</h2>
+ <p class="small">Prototype tools: hear your own track drive the stream, or turn a Blender model into points.</p>
+ <div class="go">
+  <label class="pill" for="audioFile">Load a track</label><input class="sr" type="file" id="audioFile" accept="audio/*">
+  <button class="pill" type="button" id="tweakBtn" aria-expanded="false">Visual settings</button>
+ </div>
+ <div id="tweak">
+  <div class="seg" id="shapeSeg"></div>
+  <p class="small" id="presetName" style="margin:0 0 10px">Preset for: stand-in sound</p>
+  <div id="sliders"></div>
+  <div class="go" style="margin:4px 0 10px"><button class="pill" type="button" id="copyPreset">Copy this preset</button></div>
+  <textarea id="presetOut" readonly style="display:none;width:100%;min-height:90px;font:13px monospace"></textarea>
+  <label class="pill" for="modelFile" style="justify-content:center;margin-top:6px">Load a 3D model (.glb)</label>
+  <input class="sr" type="file" id="modelFile" accept=".glb,.gltf,model/gltf-binary">
+  <p class="small" id="modelMsg" style="margin-top:10px">Export any Blender model as glTF Binary (.glb) and it becomes points.</p>
+ </div>
+ <p class="small" id="npSub" style="margin-top:14px">Now playing a stand-in sound generated in the browser, not Justin's music.</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/site.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cform input,#cform textarea,#cform select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

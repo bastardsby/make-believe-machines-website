@@ -1,0 +1,48 @@
+# Make-Believe Machines website
+
+The website for Make-Believe Machines, the neo-classical and soundtrack project of composer Justin Norman. It's a static site: plain HTML, CSS and JavaScript with no build step. The one library it uses, Three.js r128, loads from cdnjs.
+
+A close-up river of particles fills the screen and moves gently with the music. Each section (Records, Scores, About) draws part of the river up into an organic form: a tree, a cloud or a stand of reeds.
+
+## Files
+
+| Path | What it holds |
+| --- | --- |
+| `index.html` | Page structure and all of the copy |
+| `css/site.css` | Layout, fonts (Comfortaa and Fanwood Text from Google Fonts) and colours |
+| `js/site.js` | Score and record lists, the particle shapes, the shaders, audio analysis and the per-track presets |
+
+## Run it locally
+
+Open `index.html` in a browser, or serve the folder so audio files load the same way they will online:
+
+```sh
+python3 -m http.server 8000
+# then visit http://localhost:8000
+```
+
+## Per-track animation presets
+
+Each track has its own preset in the `PRESETS` object in `js/site.js`. When a track starts, the river eases into that track's settings over a few seconds.
+
+| Setting | What it does |
+| --- | --- |
+| `wave` | Resting wave height |
+| `swell` | How much the waves grow as the music gets louder |
+| `white` | How far the grains brighten toward white with the music |
+| `flow` | How fast the river moves |
+| `shadow` | How dark the drifting shadows get (0 means none) |
+| `turbulence` | Fine motion of the grains |
+| `gather` | 0 keeps a form intact, 1 scatters it back into the river |
+
+To make a preset, open About, then Visual settings. Play the track, move the sliders until it feels right, and press **Copy this preset**. Paste the copied line into `PRESETS`. Once every track has a preset, the Visual settings block in `index.html` can be removed.
+
+The music drives the visual through slow envelopes: about 2 seconds to rise and 4 to 5 seconds to fall. The waves follow the dynamics of a passage, not individual notes. These timings are set in the `frame()` loop (`ease(swell, …, 2.2, 4.5)`).
+
+## Audio
+
+Right now the play button starts a stand-in sound generated in the browser. To use real tracks, add MP3 files (for example in `audio/`) and play them through the existing `<audio>` path in `js/site.js`. Bandcamp embeds can't drive the visual, because browsers don't let a page analyse audio playing inside another site's iframe.
+
+## Deploying a test version to Hostinger
+
+Hostinger can pull the site straight from this repository. In hPanel, open the website, then Advanced, then GIT. Enter this repository's URL and the `main` branch, and leave the install directory empty to deploy into `public_html` (or name a subfolder such as `test` for a trial run). Because the repository is public, it needs no deploy key. Turn on auto-deployment to get a webhook URL, then add it under this repository's Settings → Webhooks so each push to `main` updates the site. Hostinger's guide has the current steps: https://www.hostinger.com/support/1583302-how-to-deploy-a-git-repository-in-hostinger/

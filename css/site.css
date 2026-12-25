@@ -1,0 +1,67 @@
+:root{color-scheme:dark;--ink:#eef3ea;--dim:#b6c4b8;--mint:#cfe8c4;--line:#ffffff26;--pad:clamp(20px,3.6vw,56px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:19px/1.65 "Fanwood Text",Georgia,serif;overflow:hidden;
+ background:#0c1a22 radial-gradient(120% 110% at 92% 0%,#5f7f62 0%,#2f5048 38%,#15292d 70%,#0b161d 100%) fixed}
+a{color:inherit}
+canvas#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+.shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#08131acc 0%,#08131a66 30%,#08131a00 55%)}
+.title{position:fixed;z-index:6;top:var(--pad);left:var(--pad);margin:0;font:400 clamp(17px,2vw,30px)/1.1 Comfortaa,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+.foot{position:fixed;z-index:3;left:var(--pad);right:var(--pad);bottom:var(--pad);display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px;pointer-events:none}
+.foot>*{pointer-events:auto}
+.desc{flex:0 1 620px;margin:0;font-size:clamp(19px,1.9vw,29px);line-height:1.7}
+.desc button{font:inherit;color:var(--mint);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:#cfe8c466;text-underline-offset:4px}
+.desc button:hover{text-decoration-color:var(--mint)}
+nav{flex:none;margin-bottom:-12px;display:flex;align-items:center;font:400 clamp(14px,1.5vw,22px)/1 Comfortaa,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+nav a{text-decoration:none;padding:12px 4px}
+nav a:hover,nav a.on{color:var(--mint)}
+nav i{font-style:normal;color:var(--mint);opacity:.7;padding:0 .7em}
+#snd{position:fixed;z-index:4;top:calc(var(--pad) - 14px);right:calc(var(--pad) - 10px);width:68px;height:60px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;color:var(--ink)}
+#snd span{width:4px;border-radius:2px;background:currentColor;height:8px;transition:height .08s,opacity .3s}
+#snd.off span{opacity:.45}
+#snd .tip{position:absolute;right:8px;top:58px;width:max-content;font:400 12px/1 Comfortaa,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);background:none;height:auto;border-radius:0;opacity:1}
+:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+/* panels */
+.panel{position:fixed;z-index:5;top:0;left:0;bottom:0;width:min(720px,100vw);padding:calc(var(--pad) + 64px) var(--pad) 140px;overflow-y:auto;background:linear-gradient(90deg,#0a161df5 70%,#0a161de0);border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .6s cubic-bezier(.2,.7,.1,1);visibility:hidden}
+.panel.open{transform:none;visibility:visible}
+.panel h2{padding-right:60px;font:400 clamp(20px,2vw,26px)/1.2 Comfortaa,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:0 0 18px}
+.panel h3{font:400 26px/1.2 "Fanwood Text",serif;margin:0}
+.panel p{margin:0 0 14px}
+.panel .x{position:absolute;top:calc(var(--pad) + 52px);right:var(--pad);width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);font:22px/1 Comfortaa,sans-serif;cursor:pointer}
+.kind{font:400 13px/1.4 Comfortaa,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.small{font-size:16px;color:var(--dim)}
+.item{padding:18px 0;border-top:1px solid var(--line)}
+.item p{font-size:17.5px;color:var(--dim);margin:6px 0 8px}
+.go{display:flex;gap:8px;flex-wrap:wrap}
+.go a,.pill{font:400 13px/1 Comfortaa,sans-serif;letter-spacing:.08em;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:13px 16px;display:inline-flex;align-items:center;min-height:44px;background:none;color:var(--ink);cursor:pointer}
+.go a:hover,.pill:hover{border-color:var(--mint);color:var(--mint)}
+.reel{aspect-ratio:16/9;border:1px dashed #ffffff40;border-radius:4px;display:grid;place-items:center;text-align:center;padding:20px;margin:6px 0 18px}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:8px}
+.rec{display:block;padding:16px;border:1px solid var(--line);border-radius:4px;text-decoration:none}
+.rec:hover{border-color:var(--mint)}
+.rec b{display:block;font-weight:400;font-size:22px;line-height:1.2}
+.rec span{font:400 12px Comfortaa,sans-serif;letter-spacing:.08em;color:var(--dim)}
+form{display:grid;gap:12px;margin:8px 0 20px}
+label{font:400 13px Comfortaa,sans-serif;letter-spacing:.06em;color:var(--dim);display:grid;gap:6px}
+input,select,textarea{font:17px "Fanwood Text",serif;color:var(--ink);background:#ffffff0a;border:1px solid #ffffff33;border-radius:4px;padding:11px 13px;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+#sent{display:none;padding:12px 14px;border-left:2px solid var(--mint);background:#ffffff0a}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#tweak{margin-top:10px;padding:16px;border:1px solid var(--line);border-radius:4px;display:none}
+#tweak.open{display:block}
+#tweak input[type=range]{padding:0;min-height:30px;accent-color:var(--mint);border:0;background:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.seg button{font:400 13px Comfortaa,sans-serif;min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--mint);color:#10221f;border-color:var(--mint)}
+body.panel-open .desc{opacity:0;pointer-events:none}
+.desc{transition:opacity .4s}
+@media(max-width:760px){
+ .shade{background:linear-gradient(0deg,#08131add 0%,#08131a44 45%,#08131a00 70%)}
+ .foot{flex-direction:column;align-items:flex-start}
+ .desc{flex:none;font-size:18px}
+ nav{font-size:13px;margin-left:-4px}
+ .title{max-width:70vw;line-height:1.4}
+ .panel{padding-bottom:110px}
+}
+@media(prefers-reduced-motion:reduce){.panel{transition:none}}
