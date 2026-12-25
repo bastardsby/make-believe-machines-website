@@ -179,7 +179,7 @@ function ensureCtx(){
 }
 const snd=document.getElementById('snd'),bars=[...snd.querySelectorAll('span:not(.tip)')],tip=document.getElementById('sndTip');
 const REST=[10,16,22,30,40,30,22,16,10];
-function setPlaying(v){playing=v;snd.classList.toggle('off',!v);snd.setAttribute('aria-pressed',v);snd.setAttribute('aria-label',v?'Turn sound off':'Turn sound on');tip.textContent=v?'':'Sound off'}
+function setPlaying(v){playing=v;if(v)document.body.classList.add('played');snd.classList.toggle('off',!v);snd.setAttribute('aria-pressed',v);snd.setAttribute('aria-label',v?'Turn sound off':'Turn sound on');tip.textContent=v?'':'Sound off'}
 mediaEl.addEventListener('play',()=>setPlaying(true));
 mediaEl.addEventListener('pause',()=>setPlaying(false));
 async function toggle(){
@@ -187,7 +187,7 @@ async function toggle(){
  if(mediaEl.paused)await mediaEl.play().catch(()=>{});else mediaEl.pause();
 }
 snd.addEventListener('click',toggle);
-document.getElementById('listen').addEventListener('click',()=>{if(!playing)toggle()});
+document.getElementById('listen').addEventListener('click',toggle);
 document.getElementById('audioFile').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;ensureCtx();await ctx.resume().catch(()=>{});
  if(blobUrl)URL.revokeObjectURL(blobUrl);
@@ -206,7 +206,7 @@ let locked=null,route='';
 const navLinks=[...document.querySelectorAll('nav a')];
 function show(){
  route=location.hash.slice(1);if(!(route in SHAPE_FOR))route='';
- document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+route));
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+(route||'home')));
  document.body.dataset.view=route||'home';
  colA.setHex(SCENE_COLORS[route][0]);colB.setHex(SCENE_COLORS[route][1]);
  navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+route));

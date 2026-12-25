@@ -61,6 +61,14 @@ textarea{min-height:110px;resize:vertical}
 #stage{position:fixed;z-index:3;top:calc(var(--pad) + 70px);bottom:calc(var(--pad) + 64px);left:var(--pad);right:var(--pad);pointer-events:none}
 .view{position:absolute;inset:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s linear 1.2s;outline:none}
 .view.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity 1.6s ease .5s,visibility 0s}
+/* home: the new single, which plays when clicked; its prompt fades once the music starts */
+#v-home{display:flex;align-items:center}
+.single{display:flex;align-items:center;gap:clamp(28px,4vw,72px);background:none;border:0;padding:0;margin:0;color:var(--ink);cursor:pointer;text-align:left}
+.single img{display:block;width:min(28vw,calc(100vh - 420px),560px);min-width:180px;height:auto;aspect-ratio:1;box-shadow:0 18px 50px #0007;transition:transform .5s ease,box-shadow .5s ease}
+.single:hover img,.single:focus-visible img{transform:translateY(-6px);box-shadow:0 26px 60px #000a}
+.cta{font:italic 400 clamp(22px,2.4vw,40px)/1.5 "Fanwood Text",serif;transition:opacity 2.4s ease}
+.single:hover .cta{color:var(--mint)}
+body.played .cta{opacity:0}
 /* about: portrait beside a short bio, with room to breathe */
 #v-about{display:flex;flex-direction:column;justify-content:center;padding-right:12px}
 .about{display:flex;align-items:center;gap:clamp(32px,5vw,88px);max-width:980px;margin:auto 0;padding:24px 0}
@@ -101,6 +109,10 @@ body:not([data-view=home]) .icons{opacity:1;visibility:visible;transition:opacit
  #stage{top:calc(var(--pad) + 76px);bottom:calc(var(--pad) + 92px)}
  .albums{grid-template-columns:minmax(0,1fr);width:min(100%,320px);margin:0 auto;gap:34px;padding-bottom:20px}
  #v-records{align-items:flex-start}
+ #v-home{align-items:flex-start}
+ .single{flex-direction:column;align-items:flex-start;gap:18px}
+ .single img{width:min(62vw,260px)}
+ .cta{font-size:20px}
  #v-about{justify-content:flex-start;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 90px),transparent 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 90px),transparent 100%)}
  .about{padding-bottom:80px!important}
  .about{flex-direction:column;align-items:flex-start;gap:28px;padding:0 0 20px}
@@ -108,7 +120,7 @@ body:not([data-view=home]) .icons{opacity:1;visibility:visible;transition:opacit
  .formopen .portrait{display:none}
  .left{flex:none}
 }
-@media(prefers-reduced-motion:reduce){.bg,.view,.pane,.left>*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.bg,.view,.pane,.cta,.left>*{transition:none!important}}
 /* scores: scrolling grid whose top and bottom edges fade */
 #v-scores{scrollbar-width:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 48px,#000 calc(100% - 160px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 48px,#000 calc(100% - 160px),transparent 100%)}
 #v-scores::-webkit-scrollbar{display:none}
