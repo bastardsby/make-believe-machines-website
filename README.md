@@ -44,7 +44,9 @@ The music drives the visual through slow envelopes: about 2 seconds to rise and 
 
 ## Audio
 
-Right now the play button starts a stand-in sound generated in the browser. To use real tracks, add MP3 files (for example in `audio/`) and play them through the existing `<audio>` path in `js/site.js`. Bandcamp embeds can't drive the visual, because browsers don't let a page analyse audio playing inside another site's iframe.
+Tracks are listed in `TRACKS` at the top of the audio section in `js/site.js`. The first one, Luminous Dark (`audio/luminous-dark.mp3`, 160 kbps MP3), plays when a visitor first turns the sound on, or clicks its name in the description. To add a track, put its MP3 in `audio/`, add it to `TRACKS`, and give it a preset with the same name in `PRESETS`. Keep full-quality WAV masters out of the repository.
+
+Bandcamp embeds can't drive the visual, because browsers don't let a page analyse audio playing inside another site's iframe.
 
 ## Deploying a test version to Hostinger
 

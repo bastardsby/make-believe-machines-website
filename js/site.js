@@ -173,56 +173,33 @@ function requestShape(n){if(n===current&&phase!=='out'){queued=undefined;return}
 function setPositions(arr){geo.attributes.position.array.set(arr);geo.attributes.position.needsUpdate=true;}
 
 /* ---------- audio ---------- */
-let ctx,master,analyser,fdata,demo=null,mediaEl=null,playing=false,mode='demo';
+/* The site's tracks. The first one plays when a visitor first turns the sound on.
+   Each name matches a preset in PRESETS below. */
+const TRACKS=[{name:'Luminous Dark',src:'audio/luminous-dark.mp3'}];
+let ctx,master,analyser,fdata,playing=false,blobUrl=null;
+const mediaEl=new Audio();mediaEl.preload='auto';mediaEl.loop=true;mediaEl.src=TRACKS[0].src;
 function ensureCtx(){
  if(ctx)return;
  ctx=new (window.AudioContext||window.webkitAudioContext)();
  master=ctx.createGain();analyser=ctx.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.85;
  fdata=new Uint8Array(analyser.frequencyBinCount);master.connect(analyser);analyser.connect(ctx.destination);
-}
-function makeDemo(){
- const bus=ctx.createGain();bus.gain.value=0;bus.connect(master);
- const dry=ctx.createGain();dry.gain.value=.55;dry.connect(bus);
- const conv=ctx.createConvolver();const len=ctx.sampleRate*4,ir=ctx.createBuffer(2,len,ctx.sampleRate);
- for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len)**3}
- conv.buffer=ir;const wet=ctx.createGain();wet.gain.value=.6;conv.connect(wet);wet.connect(bus);
- const mf=m=>440*2**((m-69)/12);
- function note(m,t,vel,dur){
-  const f=mf(m),g=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type='lowpass';
-  lp.frequency.setValueAtTime(900+vel*1800,t);lp.frequency.exponentialRampToValueAtTime(380,t+dur);
-  [[1,'sine',1],[2,'triangle',.18],[3,'sine',.05]].forEach(([h,ty,a])=>{const o=ctx.createOscillator();o.type=ty;o.frequency.value=f*h;o.detune.value=(Math.random()-.5)*6;const og=ctx.createGain();og.gain.value=a;o.connect(og);og.connect(lp);o.start(t);o.stop(t+dur+.1)});
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel*.22,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
-  lp.connect(g);g.connect(dry);g.connect(conv);
- }
- const chords=[[41,48,56,63,67],[37,44,53,60,63],[44,51,55,60,63],[39,46,55,58,65]];
- const mel=[68,70,72,75,77,79,80,84];
- const beat=60/62;let next=ctx.currentTime+.15,b=0,last=72;
- const tick=()=>{while(next<ctx.currentTime+.4){
-  const ch=chords[Math.floor(b/4)%4];
-  if(b%4===0){ch.forEach((m,i)=>note(m,next+i*.05,i===0?.9:.5,i===0?6:4.5));}
-  if(b%4===2&&Math.random()<.6)note(ch[0]+12,next,.35,3);
-  if(Math.random()<.62){let c=mel.filter(m=>Math.abs(m-last)<=5);last=c[Math.random()*c.length|0];note(last,next+(Math.random()<.3?beat/2:0),.55+Math.random()*.3,3.5)}
-  next+=beat;b++;}};
- const iv=setInterval(tick,90);tick();
- bus.gain.linearRampToValueAtTime(.9,ctx.currentTime+1.5);
- return {stop(){clearInterval(iv);bus.gain.setTargetAtTime(0,ctx.currentTime,.3);setTimeout(()=>bus.disconnect(),2000)}};
+ ctx.createMediaElementSource(mediaEl).connect(master);
 }
 const snd=document.getElementById('snd'),bars=[...snd.querySelectorAll('span:not(.tip)')],tip=document.getElementById('sndTip');
 const REST=[10,16,22,30,40,30,22,16,10];
 function setPlaying(v){playing=v;snd.classList.toggle('off',!v);snd.setAttribute('aria-pressed',v);snd.setAttribute('aria-label',v?'Turn sound off':'Turn sound on');tip.textContent=v?'':'Sound off'}
+mediaEl.addEventListener('play',()=>setPlaying(true));
+mediaEl.addEventListener('pause',()=>setPlaying(false));
 async function toggle(){
  try{ensureCtx();await ctx.resume();}catch(e){return}
- if(mode==='file'&&mediaEl){if(mediaEl.paused){await mediaEl.play().catch(()=>{})}else mediaEl.pause();return}
- if(demo){demo.stop();demo=null;setPlaying(false)}else{demo=makeDemo();setPlaying(true)}
+ if(mediaEl.paused)await mediaEl.play().catch(()=>{});else mediaEl.pause();
 }
 snd.addEventListener('click',toggle);
 document.getElementById('listen').addEventListener('click',()=>{if(!playing)toggle()});
 document.getElementById('audioFile').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;ensureCtx();await ctx.resume().catch(()=>{});
- if(demo){demo.stop();demo=null}
- if(!mediaEl){mediaEl=new Audio();mediaEl.loop=true;ctx.createMediaElementSource(mediaEl).connect(master);mediaEl.addEventListener('pause',()=>setPlaying(false));mediaEl.addEventListener('play',()=>setPlaying(true))}
- if(mediaEl.src)URL.revokeObjectURL(mediaEl.src);
- mediaEl.src=URL.createObjectURL(f);mode='file';
+ if(blobUrl)URL.revokeObjectURL(blobUrl);
+ blobUrl=URL.createObjectURL(f);mediaEl.src=blobUrl;
  usePreset(f.name.replace(/\.[^.]+$/,''));
  document.getElementById('npSub').textContent='Now playing your track “'+f.name.replace(/\.[^.]+$/,'')+'”, locally. Nothing is uploaded.';
  mediaEl.play().catch(()=>{});
@@ -258,12 +235,13 @@ drawSeg();
 seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;locked=b.dataset.k||null;drawSeg();requestShape(locked==='river'?null:(locked||SHAPE_FOR[route]))});
 /* Each track gets its own preset. Values ease in over a few seconds when a track starts. */
 const PRESETS={
- 'stand-in':{wave:1.0,swell:1.0,white:0.6,flow:1.0,shadow:0.9,turbulence:1.0,gather:0},
- 'Luminous Dark':{wave:0.8,swell:1.4,white:0.8,flow:0.7,shadow:0.95,turbulence:0.8,gather:0}
+ 'default':{wave:1.0,swell:1.0,white:0.6,flow:1.0,shadow:0.9,turbulence:1.0,gather:0},
+ // Quiet (-23.6 LUFS) with one long build around 2:50-3:30, so the waves are calm at rest and grow a lot
+ 'Luminous Dark':{wave:0.75,swell:1.7,white:0.9,flow:0.6,shadow:0.9,turbulence:0.6,gather:0}
 };
 const FIELDS=[['wave','Wave height',0,2.5],['swell','Waves grow with the music',0,3],['white','Grains whiten with the music',0,1.5],['flow','Flow speed',0,3],['shadow','Shadow depth',0,1],['turbulence','Turbulence',0,2],['gather','Scatter the form',0,1]];
-let trackName='stand-in',target={...PRESETS['stand-in']};const live={...target};
-function usePreset(name){trackName=name;target={...(PRESETS[name]||PRESETS['stand-in'])};document.getElementById('presetName').textContent='Preset for: '+(name==='stand-in'?'stand-in sound':name);drawSliders()}
+let trackName=TRACKS[0].name,target={...PRESETS[TRACKS[0].name]};const live={...target};
+function usePreset(name){trackName=name;target={...(PRESETS[name]||PRESETS['default'])};document.getElementById('presetName').textContent='Preset for: '+name;drawSliders()}
 const sl=document.getElementById('sliders');
 function drawSliders(){sl.innerHTML=FIELDS.map(([k,l,a,b])=>`<label>${l}<input type="range" data-k="${k}" min="${a}" max="${b}" step="0.01" value="${target[k]}"></label>`).join('')}
 sl.addEventListener('input',e=>{const k=e.target.dataset.k;if(k)target[k]=+e.target.value});
@@ -303,7 +281,7 @@ function frame(now){
  if(ctx&&playing){
   analyser.getByteFrequencyData(fdata);
   let l=0,h=0;for(let i=1;i<120;i++)l+=fdata[i];l/=119*255;for(let i=40;i<200;i++)h+=fdata[i];h/=160*255;
-  lPk=Math.max(lPk*Math.exp(-dt/25),l,.02);hPk=Math.max(hPk*Math.exp(-dt/25),h,.005);
+  lPk=Math.max(lPk*Math.exp(-dt/60),l,.02);hPk=Math.max(hPk*Math.exp(-dt/60),h,.005);
   swell=ease(swell,Math.min(1,l/lPk)**1.5,2.2,4.5);glow=ease(glow,Math.min(1,h/hPk)**1.3,1.6,4);lvl=l;
   bars.forEach((m,i)=>m.style.height=(6+40*Math.min(1,fdata[2+i*i*3]/255))+'px');
  }else{swell=ease(swell,0,1,3);glow=ease(glow,0,1,3);bars.forEach((m,i)=>m.style.height=REST[i]*.5+'px')}
