@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Make-Believe Machines</title>
-<meta name="claude:search" content="A minimal, atmospheric composer website prototype for Make-Believe Machines. A close-up river of glowing green particles flows across the whole screen, partly in shadow, over a deep teal-to-sage gradient, and rises into organic forms such as a tree, a cloud and reeds, reacting to the music. The title sits top left, a sound toggle top right, a short description lower left and the records, scores and about links lower right, each opening a panel.">
+<meta name="claude:search" content="A minimal, atmospheric composer website prototype for Make-Believe Machines. A close-up river of glowing particles flows across the screen; each menu link (records, scores, about) fades the whole page to a new colour, such as blue-purple for records, and draws the particles into an organic form like a cloud, a tree or reeds. Records shows three album covers linking to Bandcamp, with Bandcamp, Spotify and Apple Music icons at the lower left.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600&family=Fanwood+Text:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
-<body>
+<body data-view="home">
+<div class="bg" data-scene="home"></div><div class="bg" data-scene="records"></div><div class="bg" data-scene="scores"></div><div class="bg" data-scene="about"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="shade"></div>
 
@@ -17,22 +18,31 @@
 <button id="snd" class="off" type="button" aria-label="Turn sound on" aria-pressed="false"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="tip" id="sndTip">Sound off</span></button>
 
 <div class="foot">
+<div class="left">
 <p class="desc">A neo-classical project by composer Justin Norman featuring a rotating cast of collaborators from the midwestern United States. Listen to <button type="button" id="listen">“Luminous Dark”</button> from the forthcoming 2027 album.</p>
+<div class="icons" aria-label="Listen elsewhere">
+ <a href="https://makebelievemachines.bandcamp.com" aria-label="Bandcamp"><svg viewBox="0 0 24 24"><path d="M2 18 8.5 6H22l-6.5 12z" fill="currentColor"/></svg></a>
+ <a href="https://open.spotify.com/artist/5PIY7ZAZeqovoaS9UxKucT" aria-label="Spotify"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6 9.2c4-1.2 8.6-.8 12 1.2M6.6 12.6c3.4-1 7.1-.6 10 1M7.3 15.8c2.7-.7 5.5-.4 7.8.8" fill="none" stroke="var(--icon-cut)" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+ <a href="https://music.apple.com/au/artist/make-believe-machines/306839633" aria-label="Apple Music"><svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/><path d="M16.5 5.5v9.2a2.3 2.3 0 1 1-1.4-2.1V8.4l-5.6 1.3v6.6a2.3 2.3 0 1 1-1.4-2.1V7.2z" fill="var(--icon-cut)"/></svg></a>
+</div>
+</div>
 
 <nav aria-label="Main">
  <a href="#records">Records</a><i>/</i><a href="#scores">Scores</a><i>/</i><a href="#about">About</a>
 </nav>
 </div>
 
-<section class="panel" id="p-records" aria-label="Records">
- <button class="x" type="button" aria-label="Close">×</button>
- <h2>Records</h2>
- <p>Instrumental albums of piano, strings, clarinet and harp, recorded with Anna Kucera, Elaina Steenson, Patrick Riley and Scott Yoshimura.</p>
- <div class="recs" id="recList"></div>
+<main id="stage">
+<section class="view" tabindex="-1" id="v-records" aria-label="Records">
+ <h2 class="sr">Records</h2>
+ <div class="albums">
+  <a class="album" href="https://makebelievemachines.bandcamp.com/album/restringing-the-deathless-refrain"><img src="images/restringing-the-deathless-refrain.jpg" alt="Restringing the Deathless Refrain album cover" width="800" height="800"><span><i>Restringing the Deathless Refrain</i> (2020)</span></a>
+  <a class="album" href="https://makebelievemachines.bandcamp.com/album/a-lonely-gust-toward-the-heavens"><img src="images/a-lonely-gust-toward-the-heavens.jpg" alt="A Lonely Gust Toward the Heavens album cover" width="800" height="800"><span><i>A Lonely Gust Toward the Heavens</i> (2019)</span></a>
+  <a class="album" href="https://makebelievemachines.bandcamp.com/album/moral-calculus"><img src="images/moral-calculus.jpg" alt="Moral Calculus album cover" width="800" height="800"><span><i>Moral Calculus</i> (2008)</span></a>
+ </div>
 </section>
 
-<section class="panel" id="p-scores" aria-label="Scores">
- <button class="x" type="button" aria-label="Close">×</button>
+<section class="view" tabindex="-1" id="v-scores" aria-label="Scores">
  <h2>Scores</h2>
  <p>A documentary feature, a comedy pilot that premiered in Hollywood, and a run of award-winning shorts. Justin scores scene by scene, trading drafts with the director until each cue does its job.</p>
  <div class="reel"><div><h3>Showreel</h3><span class="small">A 90-second reel of scenes with their music goes here.</span></div></div>
@@ -40,8 +50,7 @@
  <p class="small">Credits gathered from st.media and Bandcamp for this prototype. Check every line before launch.</p>
 </section>
 
-<section class="panel" id="p-about" aria-label="About">
- <button class="x" type="button" aria-label="Close">×</button>
+<section class="view" tabindex="-1" id="v-about" aria-label="About">
  <h2>About</h2>
  <p>Make-Believe Machines is the name Justin Norman has written under since 2008. It began as a duo with Rob Ogden, moving from rock toward neoclassical writing, and became Justin's home for instrumental and soundtrack work, mixing live players with digital instruments.</p>
  <p>Justin also directs and edits short films, several of them award winners, so he writes with the cut in mind: where a cue should enter, when to stay out of the dialogue, and how long a held note can carry a shot.</p>
@@ -69,7 +78,7 @@
  </div>
  <div id="tweak">
   <div class="seg" id="shapeSeg"></div>
-  <p class="small" id="presetName" style="margin:0 0 10px">Preset for: stand-in sound</p>
+  <p class="small" id="presetName" style="margin:0 0 10px">Preset for: Luminous Dark</p>
   <div id="sliders"></div>
   <div class="go" style="margin:4px 0 10px"><button class="pill" type="button" id="copyPreset">Copy this preset</button></div>
   <textarea id="presetOut" readonly style="display:none;width:100%;min-height:90px;font:13px monospace"></textarea>
@@ -77,8 +86,9 @@
   <input class="sr" type="file" id="modelFile" accept=".glb,.gltf,model/gltf-binary">
   <p class="small" id="modelMsg" style="margin-top:10px">Export any Blender model as glTF Binary (.glb) and it becomes points.</p>
  </div>
- <p class="small" id="npSub" style="margin-top:14px">Now playing a stand-in sound generated in the browser, not Justin's music.</p>
+ <p class="small" id="npSub" style="margin-top:14px">Default track: Luminous Dark.</p>
 </section>
+</main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/site.js"></script>
