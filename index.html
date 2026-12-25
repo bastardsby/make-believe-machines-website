@@ -55,42 +55,48 @@
 </section>
 
 <section class="view" tabindex="-1" id="v-about" aria-label="About">
- <h2>About</h2>
- <p>Make-Believe Machines is the name Justin Norman has written under since 2008. It began as a duo with Rob Ogden, moving from rock toward neoclassical writing, and became Justin's home for instrumental and soundtrack work, mixing live players with digital instruments.</p>
- <p>Justin also directs and edits short films, several of them award winners, so he writes with the cut in mind: where a cue should enter, when to stay out of the dialogue, and how long a held note can carry a shot.</p>
- <p class="small">Draft bio from public pages. Rewrite in your own voice.</p>
- <h2 style="margin-top:34px">Contact</h2>
- <p>Film, game, documentary or ad. Send a rough cut, a trailer or a paragraph about it.</p>
- <form id="cform">
-  <div class="row2">
-   <label>Name<input id="cname" name="name" autocomplete="name" required></label>
-   <label>Email<input id="cemail" name="email" type="email" autocomplete="email" required></label>
+ <div class="about">
+  <img class="portrait" src="images/justin-norman.jpg" alt="Justin Norman in profile at dusk" width="640" height="800">
+  <div class="about-text">
+   <div class="pane on" id="bio">
+    <p>Make-Believe Machines is the musical project of composer Justin Norman. His work ranges from minimalist piano compositions to larger orchestral pieces. Three full-length standalone albums have been released under the Make-Believe Machines moniker, along with six collections of scoring work for film.</p>
+    <p>Justin has worked in video games as a composer for the award-winning studio Numinous Games, and wrote the score for the feature documentary <i>JustUs</i>. His fourth full-length album is set to release in 2027.</p>
+    <p class="contact">You can contact him via email at <a href="mailto:justin@makebelievemachines.com">justin@makebelievemachines.com</a>. For project inquiries, please <a href="#about" id="openForm">fill out this form</a>.</p>
+   </div>
+   <div class="pane" id="formPane" aria-hidden="true">
+    <form id="cform" action="contact.php" method="post">
+     <div class="row2">
+      <label>Name<input id="cname" name="name" autocomplete="name" required></label>
+      <label>Email<input id="cemail" name="email" type="email" autocomplete="email" required></label>
+     </div>
+     <label>Kind of project<select id="ckind" name="kind"><option>Short film</option><option>Feature film</option><option>Game</option><option>Documentary</option><option>Ad or brand film</option><option>Something else</option></select></label>
+     <label>About it<textarea id="cmsg" name="message" required placeholder="Length, mood, deadline, links to a cut or trailer"></textarea></label>
+     <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+     <div class="formrow"><button class="pill" type="submit">Send</button><a href="#about" id="closeForm">Back</a></div>
+     <p id="sent" role="status"></p>
+    </form>
+   </div>
   </div>
-  <label>Kind of project<select id="ckind" name="kind"><option>Short film</option><option>Feature film</option><option>Game</option><option>Documentary</option><option>Ad or brand film</option><option>Something else</option></select></label>
-  <label>About it<textarea id="cmsg" name="message" placeholder="Length, mood, deadline, links to a cut or trailer"></textarea></label>
-  <div><button class="pill" type="submit">Send</button></div>
-  <p id="sent">This prototype doesn't send anything yet. On the live site this goes to Justin's inbox.</p>
- </form>
- <div class="go">
-  <a href="https://makebelievemachines.bandcamp.com">Bandcamp</a><a href="https://open.spotify.com/artist/5PIY7ZAZeqovoaS9UxKucT">Spotify</a><a href="https://music.apple.com/au/artist/make-believe-machines/306839633">Apple Music</a><a href="https://www.instagram.com/justinnorman/">Instagram</a>
  </div>
- <h2 style="margin-top:34px">Play with the visual</h2>
- <p class="small">Prototype tools: hear your own track drive the stream, or turn a Blender model into points.</p>
- <div class="go">
-  <label class="pill" for="audioFile">Load a track</label><input class="sr" type="file" id="audioFile" accept="audio/*">
-  <button class="pill" type="button" id="tweakBtn" aria-expanded="false">Visual settings</button>
+ <div class="tools" id="tools">
+  <h2>Visual tuning</h2>
+  <p class="small">Prototype tools: hear your own track drive the stream, or turn a Blender model into points.</p>
+  <div class="go">
+   <label class="pill" for="audioFile">Load a track</label><input class="sr" type="file" id="audioFile" accept="audio/*">
+   <button class="pill" type="button" id="tweakBtn" aria-expanded="false">Visual settings</button>
+  </div>
+  <div id="tweak">
+   <div class="seg" id="shapeSeg"></div>
+   <p class="small" id="presetName" style="margin:0 0 10px">Preset for: Luminous Dark</p>
+   <div id="sliders"></div>
+   <div class="go" style="margin:4px 0 10px"><button class="pill" type="button" id="copyPreset">Copy this preset</button></div>
+   <textarea id="presetOut" readonly style="display:none;width:100%;min-height:90px;font:13px monospace"></textarea>
+   <label class="pill" for="modelFile" style="justify-content:center;margin-top:6px">Load a 3D model (.glb)</label>
+   <input class="sr" type="file" id="modelFile" accept=".glb,.gltf,model/gltf-binary">
+   <p class="small" id="modelMsg" style="margin-top:10px">Export any Blender model as glTF Binary (.glb) and it becomes points.</p>
+  </div>
+  <p class="small" id="npSub" style="margin-top:14px">Default track: Luminous Dark.</p>
  </div>
- <div id="tweak">
-  <div class="seg" id="shapeSeg"></div>
-  <p class="small" id="presetName" style="margin:0 0 10px">Preset for: Luminous Dark</p>
-  <div id="sliders"></div>
-  <div class="go" style="margin:4px 0 10px"><button class="pill" type="button" id="copyPreset">Copy this preset</button></div>
-  <textarea id="presetOut" readonly style="display:none;width:100%;min-height:90px;font:13px monospace"></textarea>
-  <label class="pill" for="modelFile" style="justify-content:center;margin-top:6px">Load a 3D model (.glb)</label>
-  <input class="sr" type="file" id="modelFile" accept=".glb,.gltf,model/gltf-binary">
-  <p class="small" id="modelMsg" style="margin-top:10px">Export any Blender model as glTF Binary (.glb) and it becomes points.</p>
- </div>
- <p class="small" id="npSub" style="margin-top:14px">Default track: Luminous Dark.</p>
 </section>
 </main>
 

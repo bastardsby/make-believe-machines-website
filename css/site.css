@@ -41,7 +41,7 @@ label{font:400 13px Comfortaa,sans-serif;letter-spacing:.06em;color:var(--dim);d
 input,select,textarea{font:17px "Fanwood Text",serif;color:var(--ink);background:#ffffff0a;border:1px solid #ffffff33;border-radius:4px;padding:11px 13px;min-height:46px}
 textarea{min-height:110px;resize:vertical}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
-#sent{display:none;padding:12px 14px;border-left:2px solid var(--mint);background:#ffffff0a}
+#sent{display:none;margin:0;padding:12px 14px;border-left:2px solid var(--mint);background:#ffffff0a}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #tweak{margin-top:10px;padding:16px;border:1px solid var(--line);border-radius:4px;display:none}
 #tweak.open{display:block}
@@ -61,7 +61,22 @@ textarea{min-height:110px;resize:vertical}
 #stage{position:fixed;z-index:3;top:calc(var(--pad) + 70px);bottom:calc(var(--pad) + 64px);left:var(--pad);right:var(--pad);pointer-events:none}
 .view{position:absolute;inset:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s linear 1.2s;outline:none}
 .view.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity 1.6s ease .5s,visibility 0s}
-#v-about{max-width:640px;padding-right:12px}
+/* about: portrait beside a short bio, with room to breathe */
+#v-about{display:flex;flex-direction:column;justify-content:center;padding-right:12px}
+.about{display:flex;align-items:center;gap:clamp(32px,5vw,88px);max-width:980px;margin:auto 0;padding:24px 0}
+.portrait{flex:0 0 auto;width:clamp(200px,22vw,320px);height:auto;aspect-ratio:4/5;object-fit:cover;box-shadow:0 18px 50px #0007}
+.about-text{flex:1 1 0;max-width:520px;display:grid}
+.pane{grid-area:1/1;align-self:center;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+.pane.on{opacity:1;visibility:visible;transition:opacity 1.2s ease .5s,visibility 0s}
+#bio p{margin:0 0 1.1em;line-height:1.6}
+#bio .contact{margin-top:1.8em;color:var(--dim)}
+#bio a,#closeForm{color:var(--ink);text-decoration:underline;text-decoration-color:#ffffff55;text-underline-offset:4px}
+#bio a:hover,#closeForm:hover{color:var(--mint);text-decoration-color:var(--mint)}
+.formrow{display:flex;align-items:center;gap:22px}
+#closeForm{font:400 13px Comfortaa,sans-serif;letter-spacing:.08em}
+.hp{position:absolute;left:-9999px}
+.tools{display:none;max-width:640px;padding:40px 0 24px}
+body.tune .tools{display:block}
 .view h2{font:400 clamp(20px,2vw,26px)/1.2 Comfortaa,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:0 0 18px}
 .view h3{font:400 26px/1.2 "Fanwood Text",serif;margin:0}
 .view p{margin:0 0 14px}
@@ -86,9 +101,14 @@ body:not([data-view=home]) .icons{opacity:1;visibility:visible;transition:opacit
  #stage{top:calc(var(--pad) + 76px);bottom:calc(var(--pad) + 92px)}
  .albums{grid-template-columns:minmax(0,1fr);width:min(100%,320px);margin:0 auto;gap:34px;padding-bottom:20px}
  #v-records{align-items:flex-start}
+ #v-about{justify-content:flex-start;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 90px),transparent 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 90px),transparent 100%)}
+ .about{padding-bottom:80px!important}
+ .about{flex-direction:column;align-items:flex-start;gap:28px;padding:0 0 20px}
+ .portrait{width:min(56vw,240px)}
+ .formopen .portrait{display:none}
  .left{flex:none}
 }
-@media(prefers-reduced-motion:reduce){.bg,.view,.left>*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.bg,.view,.pane,.left>*{transition:none!important}}
 /* scores: scrolling grid whose top and bottom edges fade */
 #v-scores{scrollbar-width:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 48px,#000 calc(100% - 160px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 48px,#000 calc(100% - 160px),transparent 100%)}
 #v-scores::-webkit-scrollbar{display:none}

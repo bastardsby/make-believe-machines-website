@@ -51,3 +51,11 @@ Bandcamp embeds can't drive the visual, because browsers don't let a page analys
 ## Deploying a test version to Hostinger
 
 Hostinger can pull the site straight from this repository. In hPanel, open the website, then Advanced, then GIT. Enter this repository's URL and the `main` branch, and leave the install directory empty to deploy into `public_html` (or name a subfolder such as `test` for a trial run). Because the repository is public, it needs no deploy key. Turn on auto-deployment to get a webhook URL, then add it under this repository's Settings → Webhooks so each push to `main` updates the site. Hostinger's guide has the current steps: https://www.hostinger.com/support/1583302-how-to-deploy-a-git-repository-in-hostinger/
+
+## Contact form
+
+The form on the About page posts to `contact.php`, which emails `justin@makebelievemachines.com` with the sender as Reply-To. It needs PHP (Hostinger has it). The From address, `website@makebelievemachines.com`, should be on the same domain as the site, or mail servers may reject it; you can change both at the top of `contact.php`. On a local `python3 -m http.server` there is no PHP, so the form shows a "please email instead" message.
+
+## Visual tuning tools
+
+The track loader, preset sliders and model loader are hidden from visitors. Add `?tune` to the address (for example `http://localhost:8000/?tune#about`) to show them at the bottom of About.
