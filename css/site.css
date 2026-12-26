@@ -23,10 +23,10 @@ nav{flex:none;margin-bottom:-12px;display:flex;align-items:center;font:400 clamp
 nav a{text-decoration:none;padding:12px 4px}
 nav a:hover,nav a.on{color:var(--mint)}
 nav i{font-style:normal;color:var(--mint);opacity:.7;padding:0 .7em}
-#snd{position:fixed;z-index:4;top:calc(var(--pad) - 14px);right:calc(var(--pad) - 10px);width:68px;height:60px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;color:var(--ink)}
-#snd span{width:4px;border-radius:2px;background:currentColor;height:8px;transition:height .08s,opacity .3s}
+#snd{position:fixed;z-index:4;top:calc(var(--pad) - 14px);right:calc(var(--pad) - 4px);width:56px;height:60px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;color:var(--ink)}
+#snd span{flex:none;width:2.66px;border-radius:2px;background:currentColor;height:8px;transition:height .08s,opacity .3s}
 #snd.off span{opacity:.45}
-#snd .tip{position:absolute;right:8px;top:58px;width:max-content;font:400 12px/1 Comfortaa,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);background:none;height:auto;border-radius:0;opacity:1}
+#snd .tip{position:absolute;right:0;margin-right:-.15em;top:58px;width:max-content;font:400 12px/1 Comfortaa,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);background:none;height:auto;border-radius:0;opacity:1}
 :focus-visible{outline:2px solid var(--mint);outline-offset:4px}
 .kind{font:400 13px/1.4 Comfortaa,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
 .small{font-size:16px;color:var(--dim)}
