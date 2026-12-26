@@ -168,24 +168,48 @@ function setPositions(arr){geo.attributes.position.array.set(arr);geo.attributes
 /* The site's tracks. The first one plays when a visitor first turns the sound on.
    Each name matches a preset in PRESETS below. */
 const TRACKS=[{name:'Luminous Dark',src:'audio/luminous-dark.mp3'}];
-let ctx,master,analyser,fdata,playing=false,blobUrl=null;
-const mediaEl=new Audio();mediaEl.preload='auto';mediaEl.loop=true;mediaEl.src=TRACKS[0].src;
+let ctx,master,analyser,fdata,playing=false,blobUrl=null,mediaEl;
+/* The audio element is wrapped in a function so it can be rebuilt. On iPhone, when another app
+   takes over the sound, iOS interrupts the page's audio. A media element that keeps "playing"
+   into an interrupted audio graph stutters on and off, so on an interruption we pause cleanly,
+   and if the graph won't come back we rebuild it with a fresh element at the same spot. */
+function makeMedia(src,t=0){
+ const el=new Audio();el.preload='auto';el.loop=true;el.src=src;
+ if(t)el.addEventListener('loadedmetadata',()=>{try{el.currentTime=t}catch(e){}},{once:true});
+ el.addEventListener('play',()=>{if(el===mediaEl)setPlaying(true)});
+ el.addEventListener('pause',()=>{if(el===mediaEl)setPlaying(false)});
+ return el;
+}
 function ensureCtx(){
  if(ctx)return;
  ctx=new (window.AudioContext||window.webkitAudioContext)();
  master=ctx.createGain();analyser=ctx.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.85;
  fdata=new Uint8Array(analyser.frequencyBinCount);master.connect(analyser);analyser.connect(ctx.destination);
  ctx.createMediaElementSource(mediaEl).connect(master);
+ const c=ctx;c.onstatechange=()=>{if(c===ctx&&c.state!=='running'&&!mediaEl.paused)mediaEl.pause()};
+}
+function rebuildAudio(){
+ const src=mediaEl.src,t=mediaEl.currentTime||0;
+ mediaEl.pause();mediaEl.removeAttribute('src');mediaEl.load();
+ try{ctx&&ctx.close()}catch(e){}
+ ctx=null;mediaEl=makeMedia(src,t);ensureCtx();
 }
 const snd=document.getElementById('snd'),bars=[...snd.querySelectorAll('span:not(.tip)')],tip=document.getElementById('sndTip');
 const REST=[10,16,22,30,40,30,22,16,10];
 function setPlaying(v){playing=v;if(v)document.body.classList.add('played');snd.classList.toggle('off',!v);snd.setAttribute('aria-pressed',v);snd.setAttribute('aria-label',v?'Turn sound off':'Turn sound on');tip.textContent=v?'':'Sound off'}
-mediaEl.addEventListener('play',()=>setPlaying(true));
-mediaEl.addEventListener('pause',()=>setPlaying(false));
+mediaEl=makeMedia(TRACKS[0].src);
+const settle=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
 async function toggle(){
- try{ensureCtx();await ctx.resume();}catch(e){return}
- if(mediaEl.paused)await mediaEl.play().catch(()=>{});else mediaEl.pause();
+ if(!mediaEl.paused){mediaEl.pause();return}
+ try{ensureCtx();await settle(ctx.resume(),600)}catch(e){}
+ // After an iOS interruption the old graph can refuse to resume; start over with a fresh one.
+ if(ctx.state!=='running'){rebuildAudio();await settle(ctx.resume().catch(()=>{}),600)}
+ await mediaEl.play().catch(()=>{});
 }
+// On phones, leaving the browser stops the music cleanly instead of leaving it half-interrupted.
+const touchOnly=matchMedia('(hover: none)').matches;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&touchOnly&&!mediaEl.paused)mediaEl.pause()});
+addEventListener('pagehide',()=>{if(!mediaEl.paused)mediaEl.pause()});
 snd.addEventListener('click',toggle);
 document.getElementById('listen').addEventListener('click',toggle);
 document.getElementById('audioFile').addEventListener('change',async e=>{
